@@ -1,5 +1,6 @@
-window.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
   const links = document.querySelectorAll('.primary-nav a');
+
   links.forEach((link) => {
     if (link.dataset.section === window.__activeSection) {
       link.classList.add('active');
@@ -18,11 +19,11 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   const revealNodes = document.querySelectorAll('.reveal');
+
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, index) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = `${Math.min(index * 0.06, 0.5)}s`;
           entry.target.classList.add('is-visible');
           io.unobserve(entry.target);
         }
@@ -38,7 +39,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (referralForm) {
     referralForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      alert('Thank you. Your referral form has been saved for secure submission review.');
+      window.alert('Thank you. Your referral form has been saved for secure submission review.');
       referralForm.reset();
     });
   }
